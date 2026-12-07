@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <title>CV — Logan Simpson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="scene page-scene">
+    <div class="stars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <header class="header">
+      <a href="index.html#top">LOGAN SIMPSON</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="projects.html">PROJECTS</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="cv.html" aria-current="page">CV</a>
+      </nav>
+    </header>
+
+    <section class="page-content cv-content" aria-labelledby="page-title">
+      <p class="page-kicker">LOGAN SIMPSON</p>
+      <div class="cv-heading-row">
+        <h1 class="page-title" id="page-title">MY CV</h1>
+        <a class="hero-button" href="Logan_Simpson_CV.pdf" download>
+          DOWNLOAD CV <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <object
+        class="cv-viewer"
+        data="Logan_Simpson_CV.pdf#view=FitH"
+        type="application/pdf"
+        aria-label="Logan Simpson CV PDF preview">
+        <p class="cv-fallback">
+          Your browser cannot display the PDF here.
+          <a href="Logan_Simpson_CV.pdf" download>Download the CV</a> instead.
+        </p>
+      </object>
+    </section>
+
+    <footer class="page-footer"><a href="index.html#top">LOGAN SIMPSON</a></footer>
+  </main>
+</body>
+</html>
