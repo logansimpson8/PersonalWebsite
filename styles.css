@@ -352,13 +352,24 @@ footer {
   letter-spacing: .16em;
 }
 
-.project-image b {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  color: #ffe81799;
-  font-size: 20px;
-  font-weight: 400;
+.project-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.progress-image {
+  border-color: var(--yellow);
+  background: #050505;
+}
+
+.progress-image span {
+  color: transparent;
+  font-family: var(--display);
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  -webkit-text-stroke: 1px var(--yellow);
 }
 
 .card-label {
@@ -366,11 +377,48 @@ footer {
 }
 
 .project-card h2,
+.project-card h3,
 .contact-card h2 {
   margin: 0;
   color: #fff;
   font-size: 18px;
   font-weight: 500;
+}
+
+.other-projects {
+  margin-top: 40px;
+}
+
+.other-projects-title {
+  margin: 0 0 17px;
+  color: var(--yellow);
+  font: 10px var(--mono);
+  letter-spacing: .17em;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #ffe81799;
+  color: var(--yellow);
+  font: 11px var(--mono);
+  letter-spacing: .1em;
+  text-decoration: none;
+  transition: color .2s, background-color .2s;
+}
+
+.project-link:hover {
+  background: var(--yellow);
+  color: #000;
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
 }
 
 .card-copy {
