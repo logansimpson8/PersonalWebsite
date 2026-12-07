@@ -353,10 +353,12 @@ body {
 }
 
 .name { margin-top: -15px; }
-.name p {
+
+.hero-bio {
+  max-width: 520px;
+  margin: 18px 0 0;
   color: var(--yellow);
-  font: 9px var(--mono);
-  letter-spacing: .18em;
+  font: 16px/1.55 var(--display);
 }
 
 /* Plain project and contact pages use the same star field and yellow type. */
@@ -991,8 +993,6 @@ body {
   gap: 11px;
   margin-top: 24px;
 }
-.name p { margin: 0 0 20px; }
-
 h1 {
   margin: 0;
   color: #fff;
@@ -1124,6 +1124,7 @@ h1 span {
     flex-wrap: nowrap;
     gap: 12px;
     padding: 23px 0;
+    border-bottom: 0;
     font-size: 8px;
   }
   .site-nav {
