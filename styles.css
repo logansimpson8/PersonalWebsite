@@ -480,6 +480,376 @@ footer {
   font: 8px var(--mono);
   letter-spacing: .16em;
 }
+
+/* Featured project card on the projects page. */
+.featured-project {
+  margin-bottom: 38px;
+  padding: 22px;
+  border: 1px solid #ffe81766;
+  background: linear-gradient(120deg, #111 0%, #050505 75%);
+}
+
+.featured-label {
+  margin: 0 0 20px;
+  color: var(--yellow);
+  font: 9px var(--mono);
+  letter-spacing: .18em;
+}
+
+.featured-layout {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 34px;
+}
+
+.featured-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(25px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+}
+
+.featured-copy p {
+  max-width: 600px;
+  margin: 14px 0 21px;
+  color: #b5b5b5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.outline-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.outline-button:hover {
+  background: var(--yellow);
+  color: #000;
+}
+
+.feature-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 22px 15px;
+  border: 1px solid #ffffff22;
+  color: var(--yellow);
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.feature-flow b {
+  color: #8e8e8e;
+  font-weight: 400;
+}
+
+/* Interactive TOTP tutorial page. */
+.tutorial-content {
+  width: min(1050px, calc(100% - 100px));
+}
+
+.tutorial-intro {
+  max-width: 650px;
+  margin: 18px 0 34px;
+  color: #b5b5b5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.tutorial-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* A simple hollow lock icon drawn with CSS. */
+.lock-icon {
+  position: relative;
+  width: 34px;
+  height: 27px;
+  margin-top: 9px;
+  border: 2px solid var(--yellow);
+  border-radius: 4px;
+}
+
+.lock-icon::before {
+  position: absolute;
+  top: -15px;
+  left: 8px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--yellow);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  content: "";
+}
+
+.lock-icon i {
+  position: absolute;
+  top: 8px;
+  left: 13px;
+  width: 4px;
+  height: 7px;
+  border: 1px solid var(--yellow);
+  border-radius: 4px;
+}
+
+.totp-demo {
+  margin-bottom: 38px;
+  padding: 24px;
+  border: 1px solid #ffe81766;
+  background: #050505e8;
+}
+
+.demo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.demo-heading .card-label {
+  margin: 0 0 8px;
+}
+
+.demo-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.demo-badge,
+.demo-label {
+  color: var(--yellow);
+  font: 9px var(--mono);
+  letter-spacing: .13em;
+}
+
+.demo-badge {
+  padding: 9px 11px;
+  border: 1px solid #ffe81755;
+  white-space: nowrap;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.demo-secret,
+.demo-code {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #ffffff26;
+  background: #090909;
+}
+
+.demo-setup {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 17px;
+  border: 1px solid #ffffff26;
+  background: #090909;
+}
+
+.demo-secret {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.qr-frame {
+  width: 150px;
+  height: 150px;
+  flex: 0 0 150px;
+  padding: 8px;
+  border: 1px solid var(--yellow);
+  background: #fff;
+}
+
+.qr-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.demo-label {
+  display: block;
+  margin-bottom: 11px;
+}
+
+.secret-value {
+  display: block;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+  color: #fff;
+  font: 13px/1.6 var(--mono);
+}
+
+.setup-copy {
+  margin: 0 0 12px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.demo-code {
+  text-align: center;
+}
+
+.live-code {
+  display: block;
+  margin: 3px 0 8px;
+  color: var(--yellow);
+  font: 700 clamp(34px, 6vw, 48px)/1 var(--mono);
+  letter-spacing: .12em;
+}
+
+.countdown {
+  color: #b5b5b5;
+  font-size: 12px;
+}
+
+.countdown span {
+  color: #fff;
+  font-family: var(--mono);
+}
+
+.time-track {
+  height: 3px;
+  margin-top: 16px;
+  background: #ffffff20;
+}
+
+.time-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--yellow);
+  transition: width .2s linear;
+}
+
+.verify-form {
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff26;
+}
+
+.verify-row {
+  display: flex;
+  gap: 10px;
+}
+
+.verify-row input {
+  width: 150px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #ffffff4a;
+  border-radius: 0;
+  outline: none;
+  background: #000;
+  color: #fff;
+  font: 16px var(--mono);
+  letter-spacing: .12em;
+}
+
+.verify-row input:focus {
+  border-color: var(--yellow);
+}
+
+.verify-result {
+  min-height: 16px;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.verify-result.success { color: #a9ed83; }
+.verify-result.error { color: #ff9b89; }
+
+.demo-note {
+  margin: 12px 0 0;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.tutorial-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.tutorial-step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid #ffffff26;
+  background: #050505b5;
+}
+
+.step-number {
+  color: var(--yellow);
+  font: 11px var(--mono);
+}
+
+.tutorial-step h2 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.tutorial-step p {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.tutorial-step pre {
+  overflow-x: auto;
+  margin: 13px 0 0;
+  padding: 11px;
+  border-left: 2px solid var(--yellow);
+  background: #000;
+  color: #e9d647;
+  font: 10px/1.6 var(--mono);
+  white-space: pre-wrap;
+}
+
+.tutorial-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 24px;
+}
 .name p { margin: 0 0 20px; }
 
 h1 {
@@ -594,7 +964,8 @@ footer {
     padding-top: 65px;
   }
   .project-grid,
-  .contact-grid {
+  .contact-grid,
+  .tutorial-steps {
     grid-template-columns: 1fr;
   }
   .project-grid {
@@ -602,6 +973,36 @@ footer {
   }
   .contact-card {
     min-height: 88px;
+  }
+  .featured-project,
+  .totp-demo {
+    padding: 17px;
+  }
+  .featured-layout,
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .demo-setup {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .qr-frame {
+    width: 170px;
+    height: 170px;
+    flex-basis: 170px;
+  }
+  .feature-flow {
+    justify-content: flex-start;
+  }
+  .demo-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .demo-badge {
+    white-space: normal;
+  }
+  .verify-row {
+    flex-wrap: wrap;
   }
   .cv-heading-row {
     align-items: flex-start;
