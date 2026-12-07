@@ -1165,11 +1165,15 @@ footer {
   .hero {
     min-height: 650px;
   }
+  .name {
+    transform: translateY(-48px);
+  }
   .space-battle {
-    top: 59%;
-    right: 4%;
+    top: 67%;
+    right: auto;
+    left: 50%;
     width: min(280px, 72vw);
-    transform: translateY(-5%);
+    transform: translate(-50%, -5%);
   }
   h1 {
     font-size: clamp(58px, 14vw, 92px);
