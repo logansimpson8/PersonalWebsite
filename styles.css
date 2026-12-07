@@ -3,6 +3,7 @@
   --green: #74ff45;
   --mono: "DM Mono", monospace;
   --display: "Space Grotesk", sans-serif;
+  --fire-duration: 12s;
 }
 
 * {
@@ -107,13 +108,24 @@ body {
   animation-duration: 3.6s;
 }
 
-/* The Death Star stays small enough to see its full circular shape. */
-.death-star {
+/* Keep the battle scene on the right, away from the name and buttons. */
+.space-battle {
   position: absolute;
   z-index: 1;
-  top: 52%;
+  top: 46%;
   right: 8%;
-  width: clamp(180px, 24vw, 320px);
+  width: min(540px, 45vw);
+  aspect-ratio: 1;
+  transform: translateY(-30%);
+  pointer-events: none;
+}
+
+.death-star {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  width: 53%;
   aspect-ratio: 1;
   border: 1px solid #c7d0d777;
   border-radius: 50%;
@@ -122,7 +134,6 @@ body {
     repeating-linear-gradient(90deg, transparent 0 34px, #0b10151c 35px 36px),
     radial-gradient(circle at 30% 26%, #bfc6ca, #858e96 36%, #515a64 68%, #171c22);
   box-shadow: inset -22px -10px 38px #000a, 0 0 24px #b3d0e222;
-  transform: translateY(-50%);
 }
 
 .dish {
@@ -139,7 +150,7 @@ body {
   box-shadow: 0 0 9px #0009;
 }
 
-/* Green rays meet at a point, then the straight beam fires to the left. */
+/* Charging rays gather at the dish before the beam fires down and left. */
 .firing-sequence {
   position: absolute;
   z-index: 2;
@@ -150,15 +161,15 @@ body {
 .main-beam {
   position: absolute;
   top: 50%;
-  right: 63%;
-  left: -100vw;
+  left: 37%;
+  width: 143%;
   height: 3px;
-  background: linear-gradient(90deg, transparent, #42ff39 65%, #e5ffb9);
+  background: linear-gradient(90deg, #eaffb9, #42ff39 9%, #42ff39 78%, #e5ffb9);
   box-shadow: 0 0 18px 5px #5dff3977;
   opacity: 0;
-  transform: scaleX(.03);
-  transform-origin: right;
-  animation: fire 5s ease-in-out infinite;
+  transform: rotate(133deg) scaleX(.01);
+  transform-origin: left center;
+  animation: fire var(--fire-duration) ease-in-out infinite;
 }
 
 .charging-ray {
@@ -171,7 +182,7 @@ body {
   box-shadow: 0 0 9px 2px #42ff39a8;
   opacity: 0;
   transform-origin: left center;
-  animation: charge 5s ease-in-out infinite;
+  animation: charge var(--fire-duration) ease-in-out infinite;
 }
 
 .ray-one {
@@ -218,7 +229,37 @@ body {
   box-shadow: 0 0 10px 5px #a7ff5b, 0 0 30px 14px #5bea3388;
   opacity: .2;
   transform: translate(-50%, -50%) scale(.5);
-  animation: focus 5s ease-in-out infinite;
+  animation: focus var(--fire-duration) ease-in-out infinite;
+}
+
+.planet,
+.impact {
+  position: absolute;
+  left: 6.5%;
+  bottom: 9.5%;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.planet {
+  z-index: 1;
+  border: 1px solid #d5c0a580;
+  background:
+    radial-gradient(ellipse at 33% 38%, #806a4d 0 8%, transparent 9%),
+    radial-gradient(ellipse at 63% 58%, #9a7852 0 10%, transparent 11%),
+    radial-gradient(circle at 32% 28%, #bec0a5, #666e68 48%, #31383b 76%, #111416);
+  box-shadow: inset -10px -6px 13px #000b, 0 0 18px #9a835a55;
+  animation: planet-destroyed var(--fire-duration) linear infinite;
+}
+
+.impact {
+  z-index: 3;
+  background: radial-gradient(circle, #fff6c5 0 4%, #9dff5c 12%, #ffbd31 29%, #fc4a16 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(.1);
+  box-shadow: 0 0 24px 10px #ff7a2380;
+  animation: explode var(--fire-duration) ease-out infinite;
 }
 
 /* Name and temporary labels. */
@@ -998,19 +1039,33 @@ footer {
 }
 
 @keyframes charge {
-  0%, 15%, 70%, 100% { opacity: .1; }
-  22%, 65% { opacity: 1; }
+  0%, 14%, 90%, 100% { opacity: .1; }
+  22%, 82% { opacity: 1; }
 }
 
 @keyframes fire {
-  0%, 43%, 70%, 100% { opacity: 0; transform: scaleX(.03); }
-  49%, 66% { opacity: 1; transform: scaleX(1); }
+  0%, 55%, 78%, 100% { opacity: 0; transform: rotate(133deg) scaleX(.01); }
+  60%, 74% { opacity: 1; transform: rotate(133deg) scaleX(1); }
 }
 
 @keyframes focus {
-  0%, 15%, 70%, 100% { opacity: .2; transform: translate(-50%, -50%) scale(.5); }
-  25%, 43% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  50%, 65% { opacity: 1; transform: translate(-50%, -50%) scale(1.7); }
+  0%, 14%, 84%, 100% { opacity: .2; transform: translate(-50%, -50%) scale(.5); }
+  22%, 52% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  60%, 74% { opacity: 1; transform: translate(-50%, -50%) scale(1.7); }
+}
+
+@keyframes planet-destroyed {
+  0%, 68%, 96%, 100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  70% { opacity: 1; transform: scale(1.15); filter: brightness(2.5); }
+  76%, 92% { opacity: 0; transform: scale(.15); filter: brightness(3); }
+  95% { opacity: .55; transform: scale(.7); filter: brightness(1.5); }
+}
+
+@keyframes explode {
+  0%, 72%, 100% { opacity: 0; transform: scale(.1); }
+  75% { opacity: 1; transform: scale(.7); }
+  81% { opacity: .9; transform: scale(1.8); }
+  93% { opacity: 0; transform: scale(2.5); }
 }
 
 @media (max-width: 700px) {
@@ -1092,10 +1147,11 @@ footer {
   .hero {
     min-height: 650px;
   }
-  .death-star {
-    top: 52%;
-    right: 3%;
-    width: clamp(180px, 58vw, 240px);
+  .space-battle {
+    top: 59%;
+    right: 4%;
+    width: min(280px, 72vw);
+    transform: translateY(-5%);
   }
   h1 {
     font-size: clamp(58px, 14vw, 92px);
