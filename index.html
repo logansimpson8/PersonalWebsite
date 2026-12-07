@@ -39,12 +39,20 @@
     </div>
 
     <header class="header">
-      <a href="index.html#top">LOGAN SIMPSON</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="projects.html">PROJECTS</a>
         <a href="contact.html">CONTACT</a>
         <a href="cv.html">CV</a>
       </nav>
+      <details class="mobile-menu">
+        <summary>MENU <span aria-hidden="true">⌄</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="index.html#top" aria-current="page">HOME</a>
+          <a href="projects.html">PROJECTS</a>
+          <a href="contact.html">CONTACT</a>
+          <a href="cv.html">CV</a>
+        </nav>
+      </details>
     </header>
 
     <section class="hero" id="top" aria-label="Logan Simpson personal website">
@@ -54,8 +62,12 @@
         <div class="hero-buttons">
           <a class="hero-button" href="projects.html">PROJECTS <span aria-hidden="true">↗</span></a>
           <a class="hero-button" href="contact.html">CONTACT ME <span aria-hidden="true">↗</span></a>
-          <a class="hero-button" href="cv.html">VIEW CV <span aria-hidden="true">↗</span></a>
-          <a class="hero-button" href="Logan_Simpson_CV.pdf" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>
+          <a class="hero-button cv-unavailable" href="cv.html" aria-label="View CV, currently unavailable">
+            <span>VIEW CV</span><small>(CURRENTLY UNAVAILABLE)</small>
+          </a>
+          <button class="hero-button cv-unavailable" type="button" disabled>
+            <span>DOWNLOAD CV</span><small>(CURRENTLY UNAVAILABLE)</small>
+          </button>
         </div>
       </div>
     </section>

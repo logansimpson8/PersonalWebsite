@@ -19,36 +19,33 @@
     </div>
 
     <header class="header">
-      <a href="index.html#top">LOGAN SIMPSON</a>
+      <a class="header-home-button" href="index.html#top">BACK TO HOME <span aria-hidden="true">↖</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="projects.html">PROJECTS</a>
         <a href="contact.html">CONTACT</a>
         <a href="cv.html" aria-current="page">CV</a>
       </nav>
+      <details class="mobile-menu">
+        <summary>MENU <span aria-hidden="true">⌄</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="index.html#top">HOME</a>
+          <a href="projects.html">PROJECTS</a>
+          <a href="contact.html">CONTACT</a>
+          <a href="cv.html" aria-current="page">CV</a>
+        </nav>
+      </details>
     </header>
 
     <section class="page-content cv-content" aria-labelledby="page-title">
-      <p class="page-kicker">LOGAN SIMPSON</p>
+      <p class="page-kicker">CV UPDATE</p>
       <div class="cv-heading-row">
-        <h1 class="page-title" id="page-title">MY CV</h1>
-        <a class="hero-button" href="Logan_Simpson_CV.pdf" download>
-          DOWNLOAD CV <span aria-hidden="true">↓</span>
-        </a>
+        <h1 class="page-title" id="page-title">CV</h1>
+        <button class="hero-button cv-unavailable" type="button" disabled>
+          <span>DOWNLOAD CV</span><small>(CURRENTLY UNAVAILABLE)</small>
+        </button>
       </div>
-
-      <object
-        class="cv-viewer"
-        data="Logan_Simpson_CV.pdf#view=FitH"
-        type="application/pdf"
-        aria-label="Logan Simpson CV PDF preview">
-        <p class="cv-fallback">
-          Your browser cannot display the PDF here.
-          <a href="Logan_Simpson_CV.pdf" download>Download the CV</a> instead.
-        </p>
-      </object>
+      <p class="cv-update-message">UPDATING CV — WILL ADD BACK SOON</p>
     </section>
-
-    <footer class="page-footer"><a href="index.html#top">LOGAN SIMPSON</a></footer>
   </main>
 </body>
 </html>
