@@ -1134,6 +1134,9 @@ h1 span {
     box-shadow: 0 8px 24px #0008;
     font-size: 8px;
   }
+  .home-scene .header {
+    display: none;
+  }
   .site-nav {
     display: none;
   }
