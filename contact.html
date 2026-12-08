@@ -25,15 +25,6 @@
         <a href="contact.html" aria-current="page">CONTACT</a>
         <a href="cv.html">CV</a>
       </nav>
-      <details class="mobile-menu">
-        <summary>MENU <span aria-hidden="true">⌄</span></summary>
-        <nav aria-label="Mobile navigation">
-          <a href="index.html#top">HOME</a>
-          <a href="projects.html">PROJECTS</a>
-          <a href="contact.html" aria-current="page">CONTACT</a>
-          <a href="cv.html">CV</a>
-        </nav>
-      </details>
     </header>
 
     <section class="page-content contact-content" aria-labelledby="page-title">
@@ -62,7 +53,13 @@
       </div>
     </section>
 
-    <a class="mobile-home-button" href="index.html#top">BACK TO HOME <span aria-hidden="true">↖</span></a>
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <a href="index.html#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span>Home</span></a>
+      <a href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" /></svg><span>Projects</span></a>
+      <a href="contact.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg><span>Contact</span></a>
+      <a href="cv.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v5h5M9 12h6M9 16h6" /></svg><span>CV</span></a>
+      <a href="totp-tutorial.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3" /></svg><span>TOTP</span></a>
+    </nav>
   </main>
 </body>
 </html>

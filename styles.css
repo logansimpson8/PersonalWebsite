@@ -328,10 +328,6 @@ body {
   margin-right: 32px;
 }
 
-.mobile-menu {
-  display: none;
-}
-
 .site-nav a {
   color: #fff;
   text-decoration: none;
@@ -624,7 +620,7 @@ body {
   text-align: center;
 }
 
-.mobile-home-button {
+.mobile-bottom-nav {
   display: none;
 }
 
@@ -1119,116 +1115,81 @@ h1 span {
 }
 
 @media (max-width: 700px) {
-  .header,
   .hero {
     width: calc(100% - 40px);
   }
   .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 5;
-    width: 100%;
-    flex-wrap: nowrap;
-    gap: 12px;
-    margin: 0;
-    padding: 10px 20px;
-    border-bottom: 0;
-    background: #000e;
-    box-shadow: 0 8px 24px #0008;
-    font-size: 8px;
-  }
-  .home-scene .header {
     display: none;
-  }
-  .site-nav {
-    display: none;
-  }
-  .mobile-menu {
-    position: relative;
-    display: block;
-    margin-left: auto;
-  }
-  .mobile-menu summary {
-    display: flex;
-    min-height: 56px;
-    align-items: center;
-    gap: 12px;
-    padding: 0 14px;
-    border: 1px solid var(--yellow);
-    color: var(--yellow);
-    cursor: pointer;
-    font: 12px var(--mono);
-    letter-spacing: .1em;
-    list-style: none;
-  }
-  .mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-  .mobile-menu[open] summary span {
-    transform: rotate(180deg);
-  }
-  .mobile-menu nav {
-    position: absolute;
-    z-index: 10;
-    top: calc(100% + 8px);
-    right: 0;
-    display: grid;
-    width: min(220px, calc(100vw - 40px));
-    padding: 6px;
-    border: 1px solid #ffe81799;
-    background: #050505;
-    box-shadow: 0 12px 30px #000c;
-  }
-  .mobile-menu nav a {
-    display: flex;
-    min-height: 56px;
-    align-items: center;
-    padding: 0 12px;
-    border-bottom: 1px solid #ffffff20;
-    color: #fff;
-    font: 12px var(--mono);
-    letter-spacing: .1em;
-    text-decoration: none;
-  }
-  .mobile-menu nav a:last-child {
-    border-bottom: 0;
-  }
-  .mobile-menu nav a:hover,
-  .mobile-menu nav a[aria-current="page"] {
-    color: var(--yellow);
-    background: #ffffff0a;
-  }
-  .mobile-menu summary:focus-visible,
-  .mobile-menu nav a:focus-visible {
-    outline: 2px solid var(--yellow);
-    outline-offset: 3px;
   }
   .page-content,
   .cv-content {
     width: calc(100% - 40px);
   }
-  .mobile-home-button {
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 20;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(560px, calc(100% - 20px));
+    padding: 6px;
+    border: 1px solid #ffe81766;
+    border-radius: 999px;
+    background: rgba(8, 8, 8, .82);
+    box-shadow: 0 8px 28px #000b;
+    transform: translateX(-50%);
+    backdrop-filter: blur(14px);
+  }
+  .mobile-bottom-nav a {
+    position: relative;
     display: flex;
-    width: calc(100% - 40px);
-    min-height: 64px;
+    min-width: 0;
+    min-height: 62px;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin: 0 auto 24px;
-    border: 1px solid var(--yellow);
-    background: var(--yellow);
-    color: #000;
-    font: 12px var(--mono);
-    letter-spacing: .12em;
+    gap: 4px;
+    border-radius: 999px;
+    color: #aaa;
+    font: 9px/1 var(--mono);
     text-decoration: none;
   }
-  .mobile-home-button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
+  .mobile-bottom-nav a[aria-current="page"] {
+    color: var(--yellow);
+  }
+  .mobile-bottom-nav a[aria-current="page"]::before {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--yellow);
+    border-radius: 50%;
+    background: #ffe81720;
+    content: "";
+    transform: translateX(-50%);
+  }
+  .mobile-bottom-nav svg,
+  .mobile-bottom-nav span {
+    position: relative;
+    z-index: 1;
+  }
+  .mobile-bottom-nav svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+  .mobile-bottom-nav a:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
   }
   .page-content {
-    padding-top: 112px;
+    padding: 65px 0 120px;
   }
   .project-grid,
   .contact-grid,
@@ -1279,7 +1240,7 @@ h1 span {
   .hero {
     min-height: 770px;
     align-items: flex-start;
-    margin-top: 76px;
+    margin-top: 0;
     padding-top: 0;
   }
   .name {
@@ -1312,11 +1273,6 @@ h1 span {
     padding: 8px 10px;
     font-size: 11px;
     letter-spacing: .07em;
-  }
-  .header-home-button {
-    min-height: 56px;
-    font: 12px var(--mono);
-    letter-spacing: .1em;
   }
 }
 
