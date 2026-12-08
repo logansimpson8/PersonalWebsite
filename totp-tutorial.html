@@ -35,6 +35,18 @@
       </div>
       <p class="tutorial-intro">A hands-on walkthrough of my Java time-based one-time password authenticator.</p>
 
+      <section class="project-story" aria-labelledby="project-story-title">
+        <div class="project-story-heading">
+          <p class="card-label">WHY I BUILT IT</p>
+          <h2 id="project-story-title">How can two devices make the same code offline?</h2>
+        </div>
+        <div class="project-story-copy">
+          <p>I wanted to understand how an authenticator app and a sign-in service can produce the same one-time code without needing a live network connection. After setup, both sides hold the same secret and use the current time to calculate a matching code independently. The person signing in still sends that code to the service to verify it.</p>
+          <p>In Java, I worked through the TOTP steps: generate a random secret, encode it for authenticator setup, turn Unix time into a 30-second counter, and sign that counter with HMAC-SHA1. I also implemented dynamic truncation, using bit shifts and masks to turn part of the hash into a six-digit code.</p>
+          <p>This gave me practical experience with cryptographic APIs, byte and bit operations, and the care needed around shared secrets and time windows. The project follows RFC 6238 and uses HMAC-SHA1; it does not use RSA.</p>
+        </div>
+      </section>
+
       <section class="totp-demo" aria-labelledby="demo-title">
         <div class="demo-heading">
           <div>

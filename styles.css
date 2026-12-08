@@ -720,6 +720,40 @@ body {
   line-height: 1.7;
 }
 
+.project-story {
+  display: grid;
+  grid-template-columns: minmax(210px, .75fr) minmax(0, 1.6fr);
+  gap: 28px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #ffffff26;
+  border-left: 2px solid var(--yellow);
+  background: #050505b5;
+}
+
+.project-story-heading .card-label {
+  margin: 0 0 10px;
+}
+
+.project-story-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.project-story-copy p {
+  margin: 0 0 12px;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.project-story-copy p:last-child {
+  margin-bottom: 0;
+}
+
 .tutorial-title-row {
   display: flex;
   align-items: center;
@@ -1195,6 +1229,14 @@ h1 span {
   .contact-grid,
   .tutorial-steps {
     grid-template-columns: 1fr;
+  }
+  .project-story {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 17px;
+  }
+  .project-story-heading h2 {
+    font-size: 18px;
   }
   .project-grid {
     gap: 15px;
