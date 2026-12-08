@@ -1117,6 +1117,69 @@ h1 span {
   font-size: 14px;
 }
 
+/* Give buttons and linked cards a quick glass-like light sweep on interaction. */
+:where(
+  .hero-button,
+  .outline-button,
+  .project-link,
+  .header-home-button,
+  .contact-card,
+  .project-card,
+  .featured-project
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:where(
+  .hero-button,
+  .outline-button,
+  .project-link,
+  .header-home-button,
+  .contact-card,
+  .project-card,
+  .featured-project
+)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 24%, #ffffff12 42%, #ffffff48 50%, #ffe81735 58%, transparent 76%);
+  background-position: 150% 0;
+  background-size: 250% 100%;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: background-position .7s ease, opacity .2s ease;
+}
+
+:where(
+  .hero-button,
+  .outline-button,
+  .project-link,
+  .header-home-button,
+  .contact-card,
+  .project-card,
+  .featured-project
+):is(:hover, :focus-visible, :focus-within, :active)::before {
+  background-position: -50% 0;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .project-card,
+  .featured-project {
+    transition: transform .25s ease, border-color .25s ease;
+  }
+
+  .project-card:hover,
+  .featured-project:hover {
+    transform: translateY(-3px);
+    border-color: #ffe817aa;
+  }
+}
+
 @keyframes blink {
   0%, 100% { opacity: .12; transform: scale(.7); box-shadow: 0 0 3px 1px #ffffff44; }
   32% { opacity: .2; transform: scale(.85); }
@@ -1168,6 +1231,14 @@ h1 span {
 @keyframes nav-icon-glow {
   0%, 100% { box-shadow: 0 0 3px #ffe81755; }
   50% { box-shadow: 0 0 13px #ffe817bb; }
+}
+
+@keyframes mobile-bottom-bounce {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-16px); }
+  65% { transform: translateY(3px); }
+  82% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
 }
 
 @media (max-width: 700px) {
@@ -1262,6 +1333,10 @@ h1 span {
   }
   .page-content {
     padding: 65px 0 120px;
+  }
+  .page-content.bottom-bounce,
+  .hero.bottom-bounce {
+    animation: mobile-bottom-bounce .46s cubic-bezier(.2, .8, .2, 1);
   }
   .project-grid,
   .contact-grid,
@@ -1372,5 +1447,8 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
