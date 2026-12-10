@@ -464,7 +464,8 @@ body {
 }
 
 .project-info-button:active {
-  transform: scale(.92);
+  transform: scale(.88);
+  box-shadow: 0 0 18px #ffe81788, inset 0 1px #ffffff55;
 }
 
 .project-info-button:focus-visible {
@@ -1369,6 +1370,7 @@ h1 span {
     opacity: 1;
     visibility: visible;
     transform: translateX(0);
+    animation: project-info-reveal .32s cubic-bezier(.2, .8, .2, 1) both;
     transition-delay: 0s;
   }
 
@@ -1486,8 +1488,8 @@ h1 span {
 }
 
 @keyframes mobile-project-reveal {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @property --project-border-angle {
@@ -1498,6 +1500,11 @@ h1 span {
 
 @keyframes project-border-orbit {
   to { --project-border-angle: 360deg; }
+}
+
+@keyframes project-info-reveal {
+  from { opacity: 0; transform: translateX(8px) scale(.98); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 @media (max-width: 700px) {
@@ -1612,6 +1619,25 @@ h1 span {
   }
   .project-grid {
     gap: 15px;
+  }
+  .project-card-expandable::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--project-border-angle), transparent 0deg 285deg, #ffe817 325deg, #fff 342deg, transparent 360deg);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .project-card-expandable.mobile-info-open::after {
+    opacity: 1;
+    animation: project-border-orbit 2.9s linear infinite;
   }
   .project-card-expandable.mobile-info-open .project-expanded-space {
     position: relative;

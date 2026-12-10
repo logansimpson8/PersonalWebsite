@@ -64,11 +64,15 @@ if (projectGrid) {
     button.addEventListener("click", () => {
       const card = button.closest(".project-card-expandable");
       if (isMobile()) {
-        card.classList.add("mobile-info-open");
-        button.setAttribute("aria-expanded", "true");
+        const isOpen = card.classList.toggle("mobile-info-open");
+        button.setAttribute("aria-expanded", String(isOpen));
         return;
       }
       projectGrid.classList.remove("expansion-paused");
+      if (card.classList.contains("is-expanded")) {
+        setExpandedCard(null);
+        return;
+      }
       setExpandedCard(card);
     });
   });
