@@ -1210,7 +1210,29 @@ h1 span {
     gap: 0;
     width: 100%;
     left: 0;
-    transition: width .45s ease, left .45s ease, grid-template-columns .45s ease, gap .45s ease, transform .25s ease, border-color .25s ease;
+    transition: width .5s cubic-bezier(.2, .8, .2, 1), left .5s cubic-bezier(.2, .8, .2, 1), grid-template-columns .5s cubic-bezier(.2, .8, .2, 1), gap .5s cubic-bezier(.2, .8, .2, 1), transform .25s ease, border-color .25s ease;
+  }
+
+  .project-card-expandable::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--project-border-angle), transparent 0deg 285deg, #ffe817 325deg, #fff 342deg, transparent 360deg);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .project-card-expandable:hover::after,
+  .project-card-expandable:focus-within::after {
+    opacity: 1;
+    animation: project-border-orbit 2.8s linear infinite;
   }
 
   .project-card-expandable .project-card-summary {
@@ -1368,6 +1390,16 @@ h1 span {
   65% { transform: translateY(3px); }
   82% { transform: translateY(-2px); }
   100% { transform: translateY(0); }
+}
+
+@property --project-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes project-border-orbit {
+  to { --project-border-angle: 360deg; }
 }
 
 @media (max-width: 700px) {
