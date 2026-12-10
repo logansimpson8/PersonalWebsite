@@ -1256,6 +1256,35 @@ h1 span {
 }
 
 @media (min-width: 701px) and (hover: hover) {
+  .contact-card::after,
+  .featured-project::after,
+  .project-card-expandable::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--project-border-angle), transparent 0deg 285deg, #ffe817 325deg, #fff 342deg, transparent 360deg);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity .2s ease;
+  }
+
+  .contact-card:hover::after,
+  .contact-card:focus-visible::after,
+  .featured-project:hover::after,
+  .featured-project:focus-within::after,
+  .project-card-expandable:hover::after,
+  .project-card-expandable.is-expanded::after {
+    opacity: 1;
+    animation: project-border-orbit 2.9s linear infinite;
+  }
+
   .project-card-expandable {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
@@ -1459,6 +1488,16 @@ h1 span {
 @keyframes mobile-project-reveal {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@property --project-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes project-border-orbit {
+  to { --project-border-angle: 360deg; }
 }
 
 @media (max-width: 700px) {
