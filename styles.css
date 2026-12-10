@@ -1200,7 +1200,7 @@ h1 span {
     transition: transform .25s ease, border-color .25s ease;
   }
 
-  .project-card:hover,
+  .project-card:not(.project-card-expandable):hover,
   .featured-project:hover {
     transform: translateY(-3px);
     border-color: #ffe817aa;
@@ -1214,30 +1214,8 @@ h1 span {
     gap: 0;
     width: 100%;
     left: 0;
-    transition: width .5s cubic-bezier(.2, .8, .2, 1), left .5s cubic-bezier(.2, .8, .2, 1), grid-template-columns .5s cubic-bezier(.2, .8, .2, 1), gap .5s cubic-bezier(.2, .8, .2, 1), transform .25s ease, border-color .25s ease;
-  }
-
-  .project-card-expandable::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    padding: 2px;
-    border-radius: inherit;
-    background: conic-gradient(from var(--project-border-angle), transparent 0deg 285deg, #ffe817 325deg, #fff 342deg, transparent 360deg);
-    content: "";
-    opacity: 0;
-    pointer-events: none;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-  }
-
-  .project-grid:not(.arrow-navigation) .project-card-expandable:hover::after,
-  .project-grid:not(.arrow-navigation) .project-card-expandable:focus-within::after,
-  .project-card-expandable.is-expanded::after {
-    opacity: 1;
-    animation: project-border-orbit 2.8s linear infinite;
+    transform-origin: top left;
+    transition: border-color .2s ease, box-shadow .2s ease;
   }
 
   .project-card-expandable .project-card-summary {
@@ -1253,7 +1231,8 @@ h1 span {
     background: #05050580;
     opacity: 0;
     visibility: hidden;
-    transition: opacity .25s ease, border-color .25s ease, visibility 0s linear .25s;
+    transform: translateX(10px);
+    transition: opacity .22s ease, transform .22s ease, border-color .22s ease, visibility 0s linear .22s;
   }
 
   .project-expanded-space p {
@@ -1291,34 +1270,28 @@ h1 span {
     outline-offset: 3px;
   }
 
-  .project-grid:not(.arrow-navigation) .project-card-expandable:hover,
-  .project-grid:not(.arrow-navigation) .project-card-expandable:focus-within,
   .project-card-expandable.is-expanded {
     z-index: 10;
     width: calc(300% + 40px);
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: 20px;
     background: #050505;
+    box-shadow: 0 0 0 1px #ffe81788, 0 12px 30px #000c;
   }
 
-  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(2):hover,
-  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(2):focus-within,
   .project-card-expandable:nth-child(2).is-expanded {
     left: calc(-100% - 20px);
   }
 
-  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(3):hover,
-  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(3):focus-within,
   .project-card-expandable:nth-child(3).is-expanded {
     left: calc(-200% - 40px);
   }
 
-  .project-grid:not(.arrow-navigation) .project-card-expandable:hover .project-expanded-space,
-  .project-grid:not(.arrow-navigation) .project-card-expandable:focus-within .project-expanded-space,
   .project-card-expandable.is-expanded .project-expanded-space {
     border-left-color: #ffe81755;
     opacity: 1;
     visibility: visible;
+    transform: translateX(0);
     transition-delay: 0s;
   }
 
@@ -1363,6 +1336,7 @@ h1 span {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
     gap: 0;
     background: #050505b5;
+    box-shadow: none;
   }
 
   .project-grid.expansion-paused .project-expanded-space {
@@ -1437,16 +1411,6 @@ h1 span {
 @keyframes mobile-project-reveal {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@property --project-border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes project-border-orbit {
-  to { --project-border-angle: 360deg; }
 }
 
 @media (max-width: 700px) {
