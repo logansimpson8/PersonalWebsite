@@ -6,6 +6,21 @@ if (projectGrid) {
   const cards = [...projectGrid.querySelectorAll(".project-card-expandable")];
   const closeButtons = projectGrid.querySelectorAll(".project-card-close");
   const navigationButtons = projectGrid.querySelectorAll(".project-card-arrow");
+  const infoButtons = projectGrid.querySelectorAll(".project-mobile-info");
+
+  function isMobile() {
+    return window.matchMedia("(max-width: 700px)").matches;
+  }
+
+  infoButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!isMobile()) return;
+
+      const card = button.closest(".project-card-expandable");
+      card.classList.add("mobile-info-open");
+      button.setAttribute("aria-expanded", "true");
+    });
+  });
 
   function closeProjects() {
     projectGrid.classList.remove("arrow-navigation");
@@ -15,7 +30,18 @@ if (projectGrid) {
   }
 
   closeButtons.forEach((button) => {
-    button.addEventListener("click", closeProjects);
+    button.addEventListener("click", () => {
+      if (isMobile()) {
+        const card = button.closest(".project-card-expandable");
+        const infoButton = card.querySelector(".project-mobile-info");
+        infoButton.focus();
+        card.classList.remove("mobile-info-open");
+        infoButton.setAttribute("aria-expanded", "false");
+        return;
+      }
+
+      closeProjects();
+    });
   });
 
   navigationButtons.forEach((button) => {
@@ -52,7 +78,7 @@ if (projectGrid) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && projectGrid.matches(":hover, :focus-within")) {
+    if (!isMobile() && event.key === "Escape" && projectGrid.matches(":hover, :focus-within")) {
       closeProjects();
     }
   });
