@@ -1,5 +1,6 @@
 // Let the close button collapse a hovered project and keep it closed until exit.
 const projectGrid = document.querySelector(".project-grid");
+const projectsHeading = document.querySelector("#other-projects-title");
 
 if (projectGrid) {
   const closeButtons = projectGrid.querySelectorAll(".project-card-close");
@@ -7,10 +8,7 @@ if (projectGrid) {
   closeButtons.forEach((button) => {
     button.addEventListener("click", () => {
       projectGrid.classList.add("expansion-paused");
-
-      const card = button.closest(".project-card-expandable");
-      const firstLink = card.querySelector(".project-card-summary a");
-      if (firstLink) firstLink.focus();
+      projectsHeading.focus();
     });
   });
 
@@ -27,12 +25,7 @@ if (projectGrid) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && projectGrid.matches(":hover, :focus-within")) {
       projectGrid.classList.add("expansion-paused");
-
-      const focusedCard = projectGrid.querySelector(".project-card-expandable:focus-within");
-      if (focusedCard) {
-        const firstLink = focusedCard.querySelector(".project-card-summary a");
-        if (firstLink) firstLink.focus();
-      }
+      projectsHeading.focus();
     }
   });
 }
