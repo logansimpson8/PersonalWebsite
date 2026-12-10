@@ -14,7 +14,7 @@ if (projectGrid) {
     });
   });
 
-  projectGrid.addEventListener("pointerleave", () => {
+  projectGrid.addEventListener("pointerenter", () => {
     projectGrid.classList.remove("expansion-paused");
   });
 
