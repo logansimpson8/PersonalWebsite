@@ -539,6 +539,71 @@ body {
   letter-spacing: .17em;
 }
 
+.university-projects {
+  margin-top: 42px;
+}
+
+.university-projects-intro {
+  max-width: 680px;
+  margin: -5px 0 18px;
+  color: #a5a5a5;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.university-projects-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .42fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.university-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.university-project-card {
+  padding: 16px 18px;
+  border: 1px solid #ffffff30;
+  background: #050505b5;
+}
+
+.university-project-card .card-label {
+  margin: 0 0 9px;
+}
+
+.university-project-card h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.university-project-card .university-project-code {
+  color: var(--yellow);
+  font: 700 clamp(28px, 3vw, 40px)/1 var(--display);
+  letter-spacing: -.06em;
+}
+
+.university-project-name {
+  margin: 7px 0 0;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.university-project-card .project-link {
+  margin-top: 12px;
+}
+
+.university-mark {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  justify-self: center;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
@@ -1608,6 +1673,51 @@ h1 span {
   .contact-grid,
   .tutorial-steps {
     grid-template-columns: 1fr;
+  }
+  .university-projects-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .university-project-grid {
+    grid-template-columns: 1fr;
+  }
+  .university-mark {
+    order: 1;
+  }
+  .university-project-grid {
+    order: 2;
+  }
+  .university-project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 12px 14px;
+  }
+  .university-project-card .card-label,
+  .university-project-card .university-project-code,
+  .university-project-card .university-project-name {
+    grid-column: 1;
+  }
+  .university-project-card .card-label {
+    margin-bottom: 5px;
+  }
+  .university-project-card .university-project-code {
+    font-size: clamp(25px, 8vw, 34px);
+  }
+  .university-project-card .university-project-name {
+    margin-top: 3px;
+  }
+  .university-project-card .project-link {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin: 0;
+    padding: 9px 10px;
+    font-size: 9px;
+  }
+  .university-mark {
+    width: min(220px, 70%);
+    margin: 12px auto 0;
   }
   .project-story {
     grid-template-columns: 1fr;
