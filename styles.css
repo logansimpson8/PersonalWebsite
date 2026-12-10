@@ -1229,8 +1229,9 @@ h1 span {
     mask-composite: exclude;
   }
 
-  .project-card-expandable:hover::after,
-  .project-card-expandable:focus-within::after {
+  .project-grid:not(.arrow-navigation) .project-card-expandable:hover::after,
+  .project-grid:not(.arrow-navigation) .project-card-expandable:focus-within::after,
+  .project-card-expandable.is-expanded::after {
     opacity: 1;
     animation: project-border-orbit 2.8s linear infinite;
   }
@@ -1242,7 +1243,8 @@ h1 span {
   .project-card-expandable .project-expanded-space {
     display: grid;
     min-width: 0;
-    place-items: center;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
     border-left: 1px solid transparent;
     background: #05050580;
     opacity: 0;
@@ -1285,8 +1287,9 @@ h1 span {
     outline-offset: 3px;
   }
 
-  .project-card-expandable:hover,
-  .project-card-expandable:focus-within {
+  .project-grid:not(.arrow-navigation) .project-card-expandable:hover,
+  .project-grid:not(.arrow-navigation) .project-card-expandable:focus-within,
+  .project-card-expandable.is-expanded {
     z-index: 10;
     width: calc(300% + 40px);
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
@@ -1294,22 +1297,57 @@ h1 span {
     background: #050505;
   }
 
-  .project-card-expandable:nth-child(2):hover,
-  .project-card-expandable:nth-child(2):focus-within {
+  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(2):hover,
+  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(2):focus-within,
+  .project-card-expandable:nth-child(2).is-expanded {
     left: calc(-100% - 20px);
   }
 
-  .project-card-expandable:nth-child(3):hover,
-  .project-card-expandable:nth-child(3):focus-within {
+  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(3):hover,
+  .project-grid:not(.arrow-navigation) .project-card-expandable:nth-child(3):focus-within,
+  .project-card-expandable:nth-child(3).is-expanded {
     left: calc(-200% - 40px);
   }
 
-  .project-card-expandable:hover .project-expanded-space,
-  .project-card-expandable:focus-within .project-expanded-space {
+  .project-grid:not(.arrow-navigation) .project-card-expandable:hover .project-expanded-space,
+  .project-grid:not(.arrow-navigation) .project-card-expandable:focus-within .project-expanded-space,
+  .project-card-expandable.is-expanded .project-expanded-space {
     border-left-color: #ffe81755;
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
+  }
+
+  .project-card-navigation {
+    display: flex;
+    gap: 10px;
+    align-self: end;
+    margin-bottom: 14px;
+  }
+
+  .project-card-arrow {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #ffe81766;
+    border-radius: 50%;
+    background: #080808;
+    color: var(--yellow);
+    font: 20px/1 var(--display);
+    cursor: pointer;
+    transition: background-color .2s, color .2s, transform .2s;
+  }
+
+  .project-card-arrow:hover {
+    transform: translateY(-2px);
+    background: var(--yellow);
+    color: #000;
+  }
+
+  .project-card-arrow:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
   }
 
   .project-grid.expansion-paused .project-card-expandable,
