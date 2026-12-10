@@ -497,6 +497,25 @@ body {
   transition: color .2s, background-color .2s;
 }
 
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.project-card-actions .hero-button {
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+
+.project-card-actions .project-link {
+  margin-top: 0;
+}
+
 .project-link:hover {
   background: var(--yellow);
   color: #000;
