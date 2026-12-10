@@ -420,8 +420,56 @@ body {
   display: none;
 }
 
-.project-mobile-info {
-  display: none;
+.project-card-summary {
+  position: relative;
+}
+
+.project-info-button {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--yellow);
+  border-radius: 50%;
+  background: rgba(5, 5, 5, .88);
+  color: var(--yellow);
+  cursor: pointer;
+  box-shadow: 0 3px 14px #000c, inset 0 1px #ffffff25;
+  backdrop-filter: blur(8px);
+  transition: transform .2s, background-color .2s, color .2s, box-shadow .2s;
+}
+
+.project-info-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-info-button .info-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.project-info-button[aria-expanded="true"] {
+  background: var(--yellow);
+  color: #000;
+}
+
+.project-info-button:active {
+  transform: scale(.92);
+}
+
+.project-info-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 .project-image {
@@ -1525,51 +1573,6 @@ h1 span {
   }
   .project-grid {
     gap: 15px;
-  }
-  .project-card-summary {
-    position: relative;
-  }
-  .project-mobile-info {
-    position: absolute;
-    z-index: 2;
-    top: 10px;
-    right: 10px;
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    border: 1px solid var(--yellow);
-    border-radius: 50%;
-    background: rgba(5, 5, 5, .88);
-    color: var(--yellow);
-    cursor: pointer;
-    box-shadow: 0 3px 14px #000c, inset 0 1px #ffffff25;
-    backdrop-filter: blur(8px);
-    transition: transform .2s, background-color .2s, color .2s, box-shadow .2s;
-  }
-  .project-mobile-info svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .project-mobile-info .info-dot {
-    fill: currentColor;
-    stroke: none;
-  }
-  .project-mobile-info[aria-expanded="true"] {
-    background: var(--yellow);
-    color: #000;
-  }
-  .project-mobile-info:active {
-    transform: scale(.92);
-  }
-  .project-mobile-info:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
   }
   .project-card-expandable.mobile-info-open .project-expanded-space {
     position: relative;

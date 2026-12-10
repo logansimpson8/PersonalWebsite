@@ -5,7 +5,7 @@ if (projectGrid) {
   const cards = [...projectGrid.querySelectorAll(".project-card-expandable")];
   const closeButtons = projectGrid.querySelectorAll(".project-card-close");
   const navigationButtons = projectGrid.querySelectorAll(".project-card-arrow");
-  const infoButtons = projectGrid.querySelectorAll(".project-mobile-info");
+  const infoButtons = projectGrid.querySelectorAll(".project-info-button");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const activeAnimations = new WeakMap();
 
@@ -23,7 +23,11 @@ if (projectGrid) {
       activeAnimations.get(card)?.cancel();
       card.style.willChange = "";
     });
-    cards.forEach((card) => card.classList.toggle("is-expanded", card === nextCard));
+    cards.forEach((card) => {
+      const isOpen = card === nextCard;
+      card.classList.toggle("is-expanded", isOpen);
+      card.querySelector(".project-info-button").setAttribute("aria-expanded", String(isOpen));
+    });
 
     if (reduceMotion.matches) return;
 
@@ -58,15 +62,18 @@ if (projectGrid) {
 
   infoButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      if (!isMobile()) return;
       const card = button.closest(".project-card-expandable");
-      card.classList.add("mobile-info-open");
-      button.setAttribute("aria-expanded", "true");
+      if (isMobile()) {
+        card.classList.add("mobile-info-open");
+        button.setAttribute("aria-expanded", "true");
+        return;
+      }
+      projectGrid.classList.remove("expansion-paused");
+      setExpandedCard(card);
     });
   });
 
   function closeDesktopProjects() {
-    projectGrid.classList.remove("arrow-navigation");
     setExpandedCard(null);
     projectGrid.classList.add("expansion-paused");
     projectsHeading.focus();
@@ -76,7 +83,7 @@ if (projectGrid) {
     button.addEventListener("click", () => {
       if (isMobile()) {
         const card = button.closest(".project-card-expandable");
-        const infoButton = card.querySelector(".project-mobile-info");
+        const infoButton = card.querySelector(".project-info-button");
         infoButton.focus();
         card.classList.remove("mobile-info-open");
         infoButton.setAttribute("aria-expanded", "false");
@@ -95,47 +102,9 @@ if (projectGrid) {
       const nextCard = cards[nextIndex];
       const nextArrow = nextCard.querySelector(`[data-project-step="${step}"]`);
 
-      projectGrid.classList.remove("expansion-paused");
-      projectGrid.classList.add("arrow-navigation");
       setExpandedCard(nextCard);
       nextArrow.focus();
     });
-  });
-
-  cards.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
-      if (!isMobile() && !projectGrid.classList.contains("expansion-paused") && !projectGrid.classList.contains("arrow-navigation")) {
-        setExpandedCard(card);
-      }
-    });
-
-    card.addEventListener("mouseleave", () => {
-      if (!isMobile() && !projectGrid.matches(":focus-within") && !projectGrid.classList.contains("arrow-navigation")) {
-        setExpandedCard(null);
-      }
-    });
-
-    card.addEventListener("focusin", () => {
-      if (!isMobile() && !projectGrid.classList.contains("expansion-paused") && !projectGrid.classList.contains("arrow-navigation")) {
-        setExpandedCard(card);
-      }
-    });
-
-    card.addEventListener("focusout", (event) => {
-      if (!isMobile() && !card.contains(event.relatedTarget) && !card.matches(":hover") && !projectGrid.classList.contains("arrow-navigation")) {
-        setExpandedCard(null);
-      }
-    });
-  });
-
-  projectGrid.addEventListener("pointerenter", () => {
-    projectGrid.classList.remove("expansion-paused");
-
-    if (projectGrid.classList.contains("arrow-navigation")) {
-      projectGrid.classList.remove("arrow-navigation");
-      setExpandedCard(null);
-      projectsHeading.focus();
-    }
   });
 
   projectGrid.addEventListener("focusout", (event) => {
