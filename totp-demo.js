@@ -1,7 +1,8 @@
-const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+// Live browser demo matching my Java TOTP Authenticator (RFC 6238, SHA-1).
+const base32Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 const demoSecret = "YDWFYTFRGTA6FGTZJJ5DQBCMFNKEPFCN";
+const hasCrypto = Boolean(window.crypto && window.crypto.subtle);
 
-const secretOutput = document.getElementById("demo-secret");
 const qrImage = document.getElementById("authenticator-qr");
 const codeOutput = document.getElementById("live-code");
 const secondsOutput = document.getElementById("seconds-left");
@@ -10,44 +11,47 @@ const verifyForm = document.getElementById("verify-form");
 const codeInput = document.getElementById("code-input");
 const verifyResult = document.getElementById("verify-result");
 
-let displayedTimeStep = -1;
+document.getElementById("demo-secret").textContent = demoSecret;
 
-// Set up the QR code with the same public test key as the Java demo.
-secretOutput.textContent = demoSecret;
-
-const authenticatorUri =
+// Build the QR code image URL for Google Authenticator.
+const otpAuthUri =
   `otpauth://totp/LoganAuth:Test?secret=${demoSecret}` +
   "&issuer=LoganAuth&algorithm=SHA1&digits=6&period=30";
 
 const qrUrl = new URL("https://api.qrserver.com/v1/create-qr-code/");
 qrUrl.searchParams.set("size", "240x240");
-qrUrl.searchParams.set("data", authenticatorUri);
+qrUrl.searchParams.set("data", otpAuthUri);
 qrImage.src = qrUrl.toString();
 
-// Convert the Base32 secret to bytes for the HMAC calculation.
+let lastStep = -1;
+
+// Convert Base32 text into raw bytes.
 function decodeBase32(text) {
   const bytes = [];
-  let buffer = 0;
-  let bitsInBuffer = 0;
+  let bits = 0;
+  let bitCount = 0;
 
-  for (const character of text) {
-    const value = alphabet.indexOf(character.toUpperCase());
+  for (const char of text.toUpperCase()) {
+    const value = base32Chars.indexOf(char);
     if (value < 0) continue;
 
-    buffer = (buffer << 5) | value;
-    bitsInBuffer += 5;
+    bits = (bits << 5) | value;
+    bitCount += 5;
 
-    if (bitsInBuffer >= 8) {
-      bitsInBuffer -= 8;
-      bytes.push((buffer >>> bitsInBuffer) & 255);
+    if (bitCount >= 8) {
+      bitCount -= 8;
+      bytes.push((bits >>> bitCount) & 0xff);
     }
   }
 
   return new Uint8Array(bytes);
 }
 
-// Make a six-digit TOTP code for one 30-second time window.
-async function makeCode(secret, timeStep) {
+function getTimeStep() {
+  return Math.floor(Date.now() / 1000 / 30);
+}
+
+async function generateCode(secret, step) {
   const key = await crypto.subtle.importKey(
     "raw",
     decodeBase32(secret),
@@ -57,70 +61,64 @@ async function makeCode(secret, timeStep) {
   );
 
   const counter = new Uint8Array(8);
-  new DataView(counter.buffer).setBigUint64(0, BigInt(timeStep));
+  new DataView(counter.buffer).setBigUint64(0, BigInt(step));
 
-  const signature = await crypto.subtle.sign("HMAC", key, counter);
-  const hash = new Uint8Array(signature);
-  const offset = hash[hash.length - 1] & 15;
+  const hash = new Uint8Array(await crypto.subtle.sign("HMAC", key, counter));
+  const offset = hash[hash.length - 1] & 0x0f;
 
   const binary =
-    ((hash[offset] & 127) << 24) |
-    ((hash[offset + 1] & 255) << 16) |
-    ((hash[offset + 2] & 255) << 8) |
-    (hash[offset + 3] & 255);
+    ((hash[offset] & 0x7f) << 24) |
+    ((hash[offset + 1] & 0xff) << 16) |
+    ((hash[offset + 2] & 0xff) << 8) |
+    (hash[offset + 3] & 0xff);
 
   return String(binary % 1000000).padStart(6, "0");
 }
 
-function getTimeStep() {
-  return Math.floor(Date.now() / 1000 / 30);
+function showResult(message, type) {
+  verifyResult.textContent = message;
+  verifyResult.className = `verify-result ${type}`;
 }
 
 async function updateDemo() {
-  const seconds = Math.floor(Date.now() / 1000);
-  const secondsLeft = 30 - (seconds % 30);
-  const timeStep = getTimeStep();
+  const secondsLeft = 30 - (Math.floor(Date.now() / 1000) % 30);
+  const step = getTimeStep();
 
   secondsOutput.textContent = secondsLeft;
   progressBar.style.width = `${((30 - secondsLeft) / 30) * 100}%`;
 
-  if (!window.crypto || !window.crypto.subtle) {
+  if (!hasCrypto) {
     codeOutput.textContent = "HTTPS REQUIRED";
     return;
   }
 
-  if (timeStep !== displayedTimeStep) {
-    displayedTimeStep = timeStep;
-    codeOutput.textContent = await makeCode(demoSecret, timeStep);
+  if (step !== lastStep) {
+    lastStep = step;
+    codeOutput.textContent = await generateCode(demoSecret, step);
   }
 }
 
 verifyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const enteredCode = codeInput.value.trim();
+  const entered = codeInput.value.trim();
 
-  if (!/^\d{6}$/.test(enteredCode)) {
-    verifyResult.textContent = "Enter all six digits.";
-    verifyResult.className = "verify-result error";
+  if (!/^\d{6}$/.test(entered)) {
+    showResult("Enter all six digits.", "error");
     return;
   }
 
-  if (!window.crypto || !window.crypto.subtle) {
-    verifyResult.textContent = "Open this demo over HTTPS to verify a code.";
-    verifyResult.className = "verify-result error";
+  if (!hasCrypto) {
+    showResult("Open this demo over HTTPS to verify a code.", "error");
     return;
   }
 
-  const expectedCode = await makeCode(demoSecret, getTimeStep());
-
-  if (enteredCode === expectedCode) {
-    verifyResult.textContent = "Correct. The code matches this time window.";
-    verifyResult.className = "verify-result success";
+  const expected = await generateCode(demoSecret, getTimeStep());
+  if (entered === expected) {
+    showResult("Correct. The code matches this time window.", "success");
   } else {
-    verifyResult.textContent = "Not a match. Check the live code and try again.";
-    verifyResult.className = "verify-result error";
+    showResult("Not a match. Check the live code and try again.", "error");
   }
 });
 
 updateDemo();
-window.setInterval(updateDemo, 250);
+setInterval(updateDemo, 250);

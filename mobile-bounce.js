@@ -1,56 +1,49 @@
-// Give the page a small elastic bounce when a swipe reaches the bottom.
+// Simple bounce effect when swiping to the bottom on mobile.
 const pageContent = document.querySelector(".page-content") || document.querySelector(".hero");
-const mobileScreen = window.matchMedia("(max-width: 700px)");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const isMobile = window.matchMedia("(max-width: 700px)").matches;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (pageContent && mobileScreen.matches && !reducedMotion.matches) {
-  let touchStartY = 0;
-  let touchStartedOnMenu = false;
+if (pageContent && isMobile && !reducedMotion) {
+  let startY = 0;
+  let ignoreTouch = false;
   let waitingForBottom = false;
-  let bounceTimer;
+  let resetTimer;
 
-  function bounceAtBottom() {
-    const pageBottom = window.scrollY + window.innerHeight;
-    const pageHeight = document.documentElement.scrollHeight;
+  function playBounce() {
+    const reachedBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 5;
+    const canScroll = document.documentElement.scrollHeight > window.innerHeight + 20 && window.scrollY > 0;
 
-    if (!waitingForBottom || pageHeight <= window.innerHeight + 20 || window.scrollY <= 0) return;
-    if (pageBottom < pageHeight - 5) return;
+    if (!waitingForBottom || !canScroll || !reachedBottom) return;
 
     waitingForBottom = false;
-    clearTimeout(bounceTimer);
+    clearTimeout(resetTimer);
     pageContent.classList.remove("bottom-bounce");
-    void pageContent.offsetWidth;
+    void pageContent.offsetWidth; // restart CSS animation
     pageContent.classList.add("bottom-bounce");
   }
 
   window.addEventListener("touchstart", (event) => {
-    touchStartedOnMenu = Boolean(event.target.closest(".mobile-bottom-nav"));
-    if (touchStartedOnMenu) return;
-    touchStartY = event.touches[0].clientY;
+    ignoreTouch = Boolean(event.target.closest(".mobile-bottom-nav"));
+    if (ignoreTouch) return;
+    startY = event.touches[0].clientY;
     waitingForBottom = false;
   }, { passive: true });
 
   window.addEventListener("touchmove", (event) => {
-    if (touchStartedOnMenu) return;
-    const touchMovedUp = event.touches[0].clientY < touchStartY - 45;
-    if (touchMovedUp) waitingForBottom = true;
-    bounceAtBottom();
+    if (ignoreTouch) return;
+    if (event.touches[0].clientY < startY - 45) waitingForBottom = true;
+    playBounce();
   }, { passive: true });
 
   window.addEventListener("touchend", () => {
-    if (touchStartedOnMenu) {
-      touchStartedOnMenu = false;
-      return;
-    }
-    bounceAtBottom();
+    if (ignoreTouch) return;
+    playBounce();
     if (waitingForBottom) {
-      bounceTimer = setTimeout(() => {
-        waitingForBottom = false;
-      }, 900);
+      resetTimer = setTimeout(() => { waitingForBottom = false; }, 900);
     }
   }, { passive: true });
 
-  window.addEventListener("scroll", bounceAtBottom, { passive: true });
+  window.addEventListener("scroll", playBounce, { passive: true });
 
   pageContent.addEventListener("animationend", (event) => {
     if (event.animationName === "mobile-bottom-bounce") {
