@@ -10,8 +10,26 @@ const progressBar = document.getElementById("time-progress");
 const verifyForm = document.getElementById("verify-form");
 const codeInput = document.getElementById("code-input");
 const verifyResult = document.getElementById("verify-result");
+const copyKeyButton = document.getElementById("copy-key-button");
 
 document.getElementById("demo-secret").textContent = demoSecret;
+
+// Let users tap to copy the shared test key on mobile or desktop.
+if (copyKeyButton) {
+  copyKeyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(demoSecret);
+      copyKeyButton.textContent = "COPIED!";
+      copyKeyButton.classList.add("copied");
+      setTimeout(() => {
+        copyKeyButton.textContent = "COPY KEY";
+        copyKeyButton.classList.remove("copied");
+      }, 1600);
+    } catch {
+      copyKeyButton.textContent = "SELECT KEY ABOVE";
+    }
+  });
+}
 
 // Build the QR code image URL for Google Authenticator.
 const otpAuthUri =
@@ -100,7 +118,8 @@ async function updateDemo() {
 
 verifyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const entered = codeInput.value.trim();
+  const entered = codeInput.value.replace(/\D/g, "");
+  codeInput.value = entered;
 
   if (!/^\d{6}$/.test(entered)) {
     showResult("Enter all six digits.", "error");

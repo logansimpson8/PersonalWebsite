@@ -51,3 +51,15 @@ if (pageContent && isMobile && !reducedMotion) {
     }
   });
 }
+
+// Tap the Death Star to jump straight to firing.
+const deathStar = document.querySelector(".death-star");
+const spaceBattle = document.querySelector(".space-battle");
+
+if (deathStar && spaceBattle && !reducedMotion) {
+  deathStar.addEventListener("click", () => {
+    spaceBattle.classList.remove("fire-now");
+    void spaceBattle.offsetWidth; // restart CSS animations
+    spaceBattle.classList.add("fire-now");
+  });
+}

@@ -41,6 +41,17 @@ if (projectGrid) {
     });
   });
 
+  // On mobile, tapping a project image also opens/closes its bio card.
+  cards.forEach((card) => {
+    const image = card.querySelector(".project-image");
+    const infoButton = card.querySelector(".project-info-button");
+    image.addEventListener("click", () => {
+      if (!isMobile()) return;
+      const isOpen = card.classList.toggle("mobile-info-open");
+      infoButton.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+
   closeButtons.forEach((button) => {
     button.addEventListener("click", () => {
       if (isMobile()) {
